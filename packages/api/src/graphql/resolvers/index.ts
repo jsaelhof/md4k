@@ -1,10 +1,17 @@
-import { lists, movies, searchByTitle, watchedMovies } from "./query/index.js";
+import {
+  lists,
+  movies,
+  providers,
+  searchByTitle,
+  watchedMovies,
+} from "./query/index.js";
 import {
   addList,
   addMovie,
   editMovie,
   removeMovie,
   updateMovie,
+  updateProvider,
 } from "./mutation/index.js";
 import { fiveStarRating } from "./movie/index.js";
 import {
@@ -27,6 +34,7 @@ export const resolvers: Resolvers = {
     watchedMovies,
     searchByTitle,
     thirdPartyMovie,
+    providers,
   },
 
   ThirdPartyMovie: {
@@ -50,5 +58,6 @@ export const resolvers: Resolvers = {
     editMovie,
     removeMovie,
     updateMovie,
+    updateProvider,
   },
 };

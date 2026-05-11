@@ -41,10 +41,14 @@ export const ProfileEmail = styled("div")(({ theme: { spacing } }) => ({
 }));
 
 export const ProfileActions = styled("div")(({ theme: { spacing } }) => ({
-  textAlign: "center",
+  display: "grid",
+  justifyContent: "center",
+  gap: spacing(1),
   padding: `${spacing(2)} 0`,
 
-  "& :first-of-type": {
+  "& button": {
+    // display: "block",
     textTransform: "capitalize",
+    maxWidth: 100,
   },
 }));

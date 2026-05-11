@@ -4,11 +4,12 @@ import React, {
   useCallback,
 } from "react";
 import { createContext, useState } from "react";
-import { useGetLists, useGetMovies } from "../graphql/queries";
+import { useGetLists, useGetMovies, useGetProviders } from "../graphql/queries";
 import { type GetListsItem, type GetMovieItem } from "../graphql/types";
 import { type Maybe } from "graphql/jsutils/Maybe";
 import { type ToastProps } from "../types";
 import { useGetInitialList } from "../graphql/queries/get-initial-list";
+import { type Provider } from "../__generated__/graphql";
 
 export type AppContextType = {
   lists: GetListsItem[];
@@ -22,6 +23,8 @@ export type AppContextType = {
   clearPick: () => void;
   toast: Maybe<ToastProps>;
   setToast: (toast: ToastProps | null) => void;
+  providers: Provider[];
+  providersById: Record<number, Provider>;
 };
 
 const AppContext = createContext<AppContextType>({
@@ -40,6 +43,8 @@ const AppContext = createContext<AppContextType>({
   setPick: () => {},
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   clearPick: () => {},
+  providers: [],
+  providersById: {},
 });
 
 const AppProvider = ({ children }: PropsWithChildren): ReactElement => {
@@ -87,6 +92,8 @@ const AppProvider = ({ children }: PropsWithChildren): ReactElement => {
     setPick(null);
   }, []);
 
+  const { providers, providersById } = useGetProviders();
+
   const context = {
     lists,
     list,
@@ -99,7 +106,11 @@ const AppProvider = ({ children }: PropsWithChildren): ReactElement => {
     clearPick,
     toast,
     setToast,
+    providers,
+    providersById,
   };
+
+  console.log({ providersById });
 
   return <AppContext.Provider value={context}>{children}</AppContext.Provider>;
 };

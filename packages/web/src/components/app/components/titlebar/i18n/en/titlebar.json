@@ -15,6 +15,7 @@
     "action_new_list": "New List"
   },
   "profile": {
-    "logout": "Logout"
+    "logout": "Logout",
+    "settings": "Settings"
   }
 }

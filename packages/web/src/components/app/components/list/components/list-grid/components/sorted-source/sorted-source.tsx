@@ -8,29 +8,18 @@ import { type ReactElement, useMemo } from "react";
 import { useSortDirection } from "../../../../../../../../hooks/use-sort-direction";
 import MovieSection from "../movie-section/movie-section";
 import { sort, SortDirection } from "../../../../../../../../constants/sorts";
-import { sourceLogosLarge } from "../../../../../../../../constants/sources";
-import { Source } from "md4k-constants";
 import { type ListGridProps } from "../../types";
 import { type Movie } from "../../../../../../../../__generated__/graphql";
 import { notEmpty } from "../../../../../../../../utils/not-empty";
 import { useTranslation } from "react-i18next";
 import type resources from "../../../../../../../../__generated__/resources";
-
-const preferredSourceOrder: number[] = [
-  Source.PLEX,
-  Source.NETFLIX,
-  Source.PRIME_VIDEO,
-  Source.DISNEY_PLUS,
-  Source.PARAMOUNT_PLUS,
-  Source.APPLE_TV,
-  Source.YOU_TUBE,
-  Source.TUBI_TV,
-  Source.DVD,
-  Source.NONE,
-];
+import { RankedProviders } from "md4k-constants";
+import { useAppContext } from "../../../../../../../../context/app-context";
+import { getLogoPath } from "../../../../../../../../utils/get-logo-path";
 
 const SortedSource = ({ movies, ...handlers }: ListGridProps): ReactElement => {
   const { t } = useTranslation(["list_grid", "common"]);
+  const { providersById } = useAppContext();
   const direction = useSortDirection();
 
   const bySource = useMemo(() => {
@@ -42,13 +31,13 @@ const SortedSource = ({ movies, ...handlers }: ListGridProps): ReactElement => {
       toPairs,
       reduce<[string, Movie[]], [number, Movie[]][]>(
         (acc, [source, movies]) => {
-          acc[preferredSourceOrder.indexOf(parseInt(source))] = [
+          acc[RankedProviders.indexOf(parseInt(source))] = [
             parseInt(source),
             movies,
           ];
           return acc;
         },
-        Array(preferredSourceOrder.length).fill(null)
+        Array(RankedProviders.length).fill(null)
       )
     );
 
@@ -61,7 +50,10 @@ const SortedSource = ({ movies, ...handlers }: ListGridProps): ReactElement => {
       .map(([source, list]) => ({
         title: (
           <img
-            src={sourceLogosLarge[source as keyof typeof sourceLogosLarge]}
+            src={getLogoPath(
+              providersById[source as keyof typeof providersById].imageId,
+              "large"
+            )}
             width="120px"
             alt={t(
               `common:sources.${
@@ -82,7 +74,7 @@ const SortedSource = ({ movies, ...handlers }: ListGridProps): ReactElement => {
     return direction === SortDirection.ASC
       ? sectionDescriptors
       : sectionDescriptors.reverse();
-  }, [direction, bySource, t]);
+  }, [bySource, direction, providersById, t]);
 
   return (
     <span data-testid={sort.SOURCE}>

@@ -32,9 +32,11 @@ const NavFull = (): ReactElement => {
         </>
       )}
 
-      {pathname === "/create" && list && returnToMoviesNavButton}
+      {["/create", "/settings"].includes(pathname) &&
+        list &&
+        returnToMoviesNavButton}
 
-      {!["/pick", "/create"].includes(pathname) && (
+      {!["/pick", "/create", "/settings"].includes(pathname) && (
         <>
           {pathname !== "/" &&
             !pathname.startsWith("/list") &&

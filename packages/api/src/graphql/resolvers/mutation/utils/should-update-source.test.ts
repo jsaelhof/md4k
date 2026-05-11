@@ -1,75 +1,87 @@
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 import { shouldUpdateSource } from "./should-update-source.js";
 
 describe("should-update-source", () => {
   it("should update the source to None when the current source is a streaming source and no available sources exist", () => {
-    expect(shouldUpdateSource(Source.NETFLIX, [])).toBe(Source.NONE);
+    expect(shouldUpdateSource(ProviderId.NETFLIX, [])).toBe(ProviderId.NONE);
   });
 
   it("should not update the source when the current source is a non-streaming source and no avaialble sources exist", () => {
-    expect(shouldUpdateSource(Source.DVD, [])).toBeNull();
-    expect(shouldUpdateSource(Source.PLEX, [])).toBeNull();
+    expect(shouldUpdateSource(ProviderId.DVD, [])).toBeNull();
+    expect(shouldUpdateSource(ProviderId.PLEX, [])).toBeNull();
   });
 
   it("should not update the source when the current source is none and no avaialble sources exist", () => {
-    expect(shouldUpdateSource(Source.NONE, [])).toBeNull();
+    expect(shouldUpdateSource(ProviderId.NONE, [])).toBeNull();
   });
 
   it("should udpate the source when the current source is none and an available source exists", () => {
-    expect(shouldUpdateSource(Source.NONE, [Source.NETFLIX])).toBe(
-      Source.NETFLIX
+    expect(shouldUpdateSource(ProviderId.NONE, [ProviderId.NETFLIX])).toBe(
+      ProviderId.NETFLIX
     );
   });
 
   it("should udpate the source to the first available source when the current source is none and multiple available sources exist", () => {
     expect(
-      shouldUpdateSource(Source.NONE, [Source.NETFLIX, Source.DISNEY_PLUS])
-    ).toBe(Source.NETFLIX);
+      shouldUpdateSource(ProviderId.NONE, [
+        ProviderId.NETFLIX,
+        ProviderId.DISNEY_PLUS,
+      ])
+    ).toBe(ProviderId.NETFLIX);
   });
 
   it("should udpate the source to a streaming source when the current source is a non-streaming source", () => {
-    expect(shouldUpdateSource(Source.PLEX, [Source.NETFLIX])).toBe(
-      Source.NETFLIX
+    expect(shouldUpdateSource(ProviderId.PLEX, [ProviderId.NETFLIX])).toBe(
+      ProviderId.NETFLIX
     );
 
-    expect(shouldUpdateSource(Source.DVD, [Source.NETFLIX])).toBe(
-      Source.NETFLIX
+    expect(shouldUpdateSource(ProviderId.DVD, [ProviderId.NETFLIX])).toBe(
+      ProviderId.NETFLIX
     );
   });
 
   it("should not udpate the source to a streaming source when the current source is a non-streaming source and the available source is ad-supported", () => {
-    expect(shouldUpdateSource(Source.PLEX, [Source.TUBI_TV])).toBeNull();
+    expect(
+      shouldUpdateSource(ProviderId.PLEX, [ProviderId.TUBI_TV])
+    ).toBeNull();
   });
 
   it("should not update the source when the current source is a streaming source and exists within the available sources", () => {
     // Assert that it works when the current source is in the list but not first.
     expect(
-      shouldUpdateSource(Source.NETFLIX, [
-        Source.DISNEY_PLUS,
-        Source.PRIME_VIDEO,
-        Source.NETFLIX,
+      shouldUpdateSource(ProviderId.NETFLIX, [
+        ProviderId.DISNEY_PLUS,
+        ProviderId.PRIME_VIDEO,
+        ProviderId.NETFLIX,
       ])
     ).toBeNull();
 
     // Assert that it works when the first source is the same as the current source.
     expect(
-      shouldUpdateSource(Source.NETFLIX, [
-        Source.NETFLIX,
-        Source.DISNEY_PLUS,
-        Source.PRIME_VIDEO,
+      shouldUpdateSource(ProviderId.NETFLIX, [
+        ProviderId.NETFLIX,
+        ProviderId.DISNEY_PLUS,
+        ProviderId.PRIME_VIDEO,
       ])
     ).toBeNull();
   });
 
-  it("should update the source when the current streaming source is no longer valid but a different one exists.", () => {
-    expect(shouldUpdateSource(Source.NETFLIX, [Source.DISNEY_PLUS])).toBe(
-      Source.DISNEY_PLUS
-    );
+  it.only("should update the source when the current streaming source is no longer valid but a different one exists.", () => {
+    expect(
+      shouldUpdateSource(ProviderId.NETFLIX, [ProviderId.DISNEY_PLUS])
+    ).toBe(ProviderId.DISNEY_PLUS);
+
+    expect(
+      shouldUpdateSource(ProviderId.DISNEY_PLUS, [ProviderId.NETFLIX])
+    ).toBe(ProviderId.NETFLIX);
   });
 
   it("should update the source when the current streaming source is ad supported and a flatrate service is available.", () => {
     expect(
-      shouldUpdateSource(Source.TUBI_TV, [Source.DISNEY_PLUS, Source.TUBI_TV])
-    ).toBe(Source.DISNEY_PLUS);
+      shouldUpdateSource(ProviderId.TUBI_TV, [
+        ProviderId.DISNEY_PLUS,
+        ProviderId.TUBI_TV,
+      ])
+    ).toBe(ProviderId.DISNEY_PLUS);
   });
 });

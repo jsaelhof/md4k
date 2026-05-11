@@ -13,11 +13,14 @@ import {
   ProfilePaper,
 } from "./profile-menu.styles";
 import { useTranslation } from "react-i18next";
+import { Logout, Settings } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 
 const ProfileMenu = (): ReactElement | null => {
   const { t } = useTranslation(["titlebar"]);
   const anchorRef = useRef(null);
   const { user, logout } = useAuth0();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const onOpenMenu = (): void => setOpen(true);
   const onCloseMenu = (): void => setOpen(false);
@@ -52,6 +55,18 @@ const ProfileMenu = (): ReactElement | null => {
 
             <ProfileActions>
               <Button
+                startIcon={<Settings />}
+                onClick={(): void => {
+                  onCloseMenu();
+                  navigate("/settings");
+                }}
+                variant="outlined"
+              >
+                {t("titlebar:profile.settings")}
+              </Button>
+
+              <Button
+                startIcon={<Logout />}
                 onClick={(): void => {
                   onCloseMenu();
                   logout({

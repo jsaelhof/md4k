@@ -7,7 +7,7 @@ import {
   searchTorrent,
   searchStreaming,
 } from "./search";
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 
 describe("searchIMDB", () => {
   it("should return the url", () => {
@@ -59,43 +59,47 @@ describe("searchTorrent", () => {
 
 describe("searchStreaming", () => {
   it("should return the Netflix url", () => {
-    expect(searchStreaming("Batman: The Dark Knight", Source.NETFLIX)).toBe(
+    expect(searchStreaming("Batman: The Dark Knight", ProviderId.NETFLIX)).toBe(
       "http://netflix.com/search?q=Batman:%20The%20Dark%20Knight"
     );
   });
 
   it("should return the Prime Video url", () => {
-    expect(searchStreaming("Batman: The Dark Knight", Source.PRIME_VIDEO)).toBe(
+    expect(
+      searchStreaming("Batman: The Dark Knight", ProviderId.PRIME_VIDEO)
+    ).toBe(
       "https://www.primevideo.com/search/ref=atv_nb_sr?phrase=Batman:%20The%20Dark%20Knight&ie=UTF8"
     );
   });
 
   it("should return the Plex url", () => {
-    expect(searchStreaming("Batman: The Dark Knight", Source.PLEX)).toBe(
+    expect(searchStreaming("Batman: The Dark Knight", ProviderId.PLEX)).toBe(
       "http://192.168.1.5:32400/web/index.html#!/search?query=Batman:%20The%20Dark%20Knight"
     );
   });
 
   it("should return the Apple TV url without search params (Apple TV doesn't have a search URL format to use)", () => {
-    expect(searchStreaming("Batman: The Dark Knight", Source.APPLE_TV)).toBe(
-      "https://tv.apple.com/ca"
-    );
+    expect(
+      searchStreaming("Batman: The Dark Knight", ProviderId.APPLE_TV)
+    ).toBe("https://tv.apple.com/ca");
   });
 
   it("should return the Disney Plus url without search params (Disney Plus doesn't have a search URL format to use)", () => {
-    expect(searchStreaming("Batman: The Dark Knight", Source.DISNEY_PLUS)).toBe(
-      "https://disneyplus.com"
-    );
+    expect(
+      searchStreaming("Batman: The Dark Knight", ProviderId.DISNEY_PLUS)
+    ).toBe("https://disneyplus.com");
   });
 
   it("should return the Paramount Plus url without search params (Paramount Plus doesn't have a search URL format to use)", () => {
     expect(
-      searchStreaming("Batman: The Dark Knight", Source.PARAMOUNT_PLUS)
+      searchStreaming("Batman: The Dark Knight", ProviderId.PARAMOUNT_PLUS)
     ).toBe("https://www.paramountplus.com/search");
   });
 
   it("should return the YouTube url", () => {
-    expect(searchStreaming("Batman: The Dark Knight", Source.YOU_TUBE)).toBe(
+    expect(
+      searchStreaming("Batman: The Dark Knight", ProviderId.YOU_TUBE)
+    ).toBe(
       "https://www.youtube.com/results?search_query=Batman:%20The%20Dark%20Knight"
     );
   });

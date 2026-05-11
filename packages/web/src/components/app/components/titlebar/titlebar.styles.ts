@@ -12,25 +12,25 @@ export const AppBarContainer = styled(Box)(
   })
 );
 
-export const Toolbar = styled(MUIToolbar)<{ $pickScreen: boolean }>(
-  ({ $pickScreen }) => ({
-    display: "grid",
-    gridTemplateColumns: "auto 1fr auto",
-    gridTemplateAreas: `"logo nav profile"`,
-    minHeight: `${app.TITLE_BAR_HEIGHT}px`,
+export const Toolbar = styled(MUIToolbar, {
+  shouldForwardProp: (prop: string) => !prop.startsWith("$"),
+})<{ $pickScreen: boolean }>(({ $pickScreen }) => ({
+  display: "grid",
+  gridTemplateColumns: "auto 1fr auto",
+  gridTemplateAreas: `"logo nav profile"`,
+  minHeight: `${app.TITLE_BAR_HEIGHT}px`,
 
+  "@media (max-width: 580px)": {
+    gridTemplateAreas: `"nav logo profile"`,
+  },
+
+  ...($pickScreen && {
     "@media (max-width: 580px)": {
-      gridTemplateAreas: `"nav logo profile"`,
+      gridTemplateAreas: `"nav logo pick profile"`,
+      gridTemplateColumns: "auto max-content 1fr auto",
     },
-
-    ...($pickScreen && {
-      "@media (max-width: 580px)": {
-        gridTemplateAreas: `"nav logo pick profile"`,
-        gridTemplateColumns: "auto max-content 1fr auto",
-      },
-    }),
-  })
-);
+  }),
+}));
 
 export const PickAgainButton = styled(NavButton)(({ theme: { spacing } }) => ({
   gridArea: "pick",

@@ -4,6 +4,7 @@ import {
   type TMDBFindResult,
   type TMDBMovieResult,
   type TMDBProviderResults,
+  type TMDBProvidersResults,
 } from "../types/tmdb.types.js";
 
 export class TMDBDataSource extends RESTDataSource {
@@ -20,6 +21,24 @@ export class TMDBDataSource extends RESTDataSource {
     try {
       const data = await this.get<TMDBProviderResults | TMDBError>(
         `movie/${imdbID}/watch/providers`
+      );
+
+      if ("status_message" in data) {
+        console.error(data.status_message);
+        return null;
+      } else {
+        return data;
+      }
+    } catch (err) {
+      return null;
+    }
+  }
+
+  async getProviders(): Promise<TMDBProvidersResults | null> {
+    try {
+      const data = await this.get<TMDBProvidersResults | TMDBError>(
+        "watch/providers/movie",
+        { watch_region: "CA" }
       );
 
       if ("status_message" in data) {

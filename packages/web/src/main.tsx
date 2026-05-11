@@ -111,6 +111,17 @@ const router = createBrowserRouter([
           };
         },
       },
+      {
+        path: "/settings",
+        lazy: async () => {
+          const { Settings } = await import(
+            "./components/app/components/settings/settings"
+          );
+          return {
+            Component: Settings,
+          };
+        },
+      },
     ],
   },
 ]);

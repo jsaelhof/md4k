@@ -1,7 +1,7 @@
 import { render, within, screen } from "@testing-library/react";
 import SortedSource from "./sorted-source";
 import { vi } from "vitest";
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 import { type MovieProps } from "../movie/movie";
 import { type ListGridProps } from "../../types";
 
@@ -40,61 +40,61 @@ describe("sorted-source", () => {
         {
           id: "0",
           title: "Movie 0 - NONE",
-          source: Source.NONE,
+          source: ProviderId.NONE,
           list: "list1",
         },
         {
           id: "1",
           title: "Movie 1 - NETFLIX",
-          source: Source.NETFLIX,
+          source: ProviderId.NETFLIX,
           list: "list1",
         },
         {
           id: "2",
           title: "Movie 2 - PRIME VIDEO",
-          source: Source.PRIME_VIDEO,
+          source: ProviderId.PRIME_VIDEO,
           list: "list1",
         },
         {
           id: "3",
           title: "Movie 3 - APPLE TV",
-          source: Source.APPLE_TV,
+          source: ProviderId.APPLE_TV,
           list: "list1",
         },
         {
           id: "4",
           title: "Movie 4 - PLEX",
-          source: Source.PLEX,
+          source: ProviderId.PLEX,
           list: "list1",
         },
         {
           id: "5",
           title: "Movie 5 - DVD",
-          source: Source.DVD,
+          source: ProviderId.DVD,
           list: "list1",
         },
         {
           id: "6",
           title: "Movie 6 - DISNEY PLUS",
-          source: Source.DISNEY_PLUS,
+          source: ProviderId.DISNEY_PLUS,
           list: "list1",
         },
         {
           id: "7",
           title: "Movie 7 - TUBI",
-          source: Source.TUBI_TV,
+          source: ProviderId.TUBI_TV,
           list: "list1",
         },
         {
           id: "8",
           title: "Movie 8 - PARAMOUNT PLUS",
-          source: Source.PARAMOUNT_PLUS,
+          source: ProviderId.PARAMOUNT_PLUS,
           list: "list1",
         },
         {
           id: "9",
           title: "Movie 9 - YOU TUBE",
-          source: Source.YOU_TUBE,
+          source: ProviderId.YOU_TUBE,
           list: "list1",
         },
       ],
@@ -112,45 +112,45 @@ describe("sorted-source", () => {
     expect(
       within(
         screen.getByTestId("source").childNodes[0] as HTMLElement
-      ).getByAltText("Plex")
-    ).toBeInTheDocument();
-    expect(
-      within(
-        screen.getByTestId("source").childNodes[0] as HTMLElement
-      ).getByText("Movie 4 - PLEX")
-    ).toBeInTheDocument();
-
-    expect(
-      within(
-        screen.getByTestId("source").childNodes[1] as HTMLElement
       ).getByAltText("Netflix")
     ).toBeInTheDocument();
     expect(
       within(
-        screen.getByTestId("source").childNodes[1] as HTMLElement
+        screen.getByTestId("source").childNodes[0] as HTMLElement
       ).getByText("Movie 1 - NETFLIX")
     ).toBeInTheDocument();
 
     expect(
       within(
-        screen.getByTestId("source").childNodes[2] as HTMLElement
+        screen.getByTestId("source").childNodes[1] as HTMLElement
       ).getByAltText("Prime Video")
     ).toBeInTheDocument();
     expect(
       within(
-        screen.getByTestId("source").childNodes[2] as HTMLElement
+        screen.getByTestId("source").childNodes[1] as HTMLElement
       ).getByText("Movie 2 - PRIME VIDEO")
     ).toBeInTheDocument();
 
     expect(
       within(
-        screen.getByTestId("source").childNodes[3] as HTMLElement
+        screen.getByTestId("source").childNodes[2] as HTMLElement
       ).getByAltText("Disney+")
     ).toBeInTheDocument();
     expect(
       within(
-        screen.getByTestId("source").childNodes[3] as HTMLElement
+        screen.getByTestId("source").childNodes[2] as HTMLElement
       ).getByText("Movie 6 - DISNEY PLUS")
+    ).toBeInTheDocument();
+
+    expect(
+      within(
+        screen.getByTestId("source").childNodes[3] as HTMLElement
+      ).getByAltText("AppleTV+")
+    ).toBeInTheDocument();
+    expect(
+      within(
+        screen.getByTestId("source").childNodes[3] as HTMLElement
+      ).getByText("Movie 3 - APPLE TV")
     ).toBeInTheDocument();
 
     expect(
@@ -167,12 +167,12 @@ describe("sorted-source", () => {
     expect(
       within(
         screen.getByTestId("source").childNodes[5] as HTMLElement
-      ).getByAltText("AppleTV+")
+      ).getByAltText("Plex")
     ).toBeInTheDocument();
     expect(
       within(
         screen.getByTestId("source").childNodes[5] as HTMLElement
-      ).getByText("Movie 3 - APPLE TV")
+      ).getByText("Movie 4 - PLEX")
     ).toBeInTheDocument();
 
     expect(
@@ -189,23 +189,23 @@ describe("sorted-source", () => {
     expect(
       within(
         screen.getByTestId("source").childNodes[7] as HTMLElement
-      ).getByAltText("Tubi")
+      ).getByAltText("DVD")
     ).toBeInTheDocument();
     expect(
       within(
         screen.getByTestId("source").childNodes[7] as HTMLElement
-      ).getByText("Movie 7 - TUBI")
+      ).getByText("Movie 5 - DVD")
     ).toBeInTheDocument();
 
     expect(
       within(
         screen.getByTestId("source").childNodes[8] as HTMLElement
-      ).getByAltText("DVD")
+      ).getByAltText("Tubi")
     ).toBeInTheDocument();
     expect(
       within(
         screen.getByTestId("source").childNodes[8] as HTMLElement
-      ).getByText("Movie 5 - DVD")
+      ).getByText("Movie 7 - TUBI")
     ).toBeInTheDocument();
 
     expect(
@@ -230,45 +230,45 @@ describe("sorted-source", () => {
     expect(
       within(
         screen.getByTestId("source").childNodes[9] as HTMLElement
-      ).getByAltText("Plex")
-    ).toBeInTheDocument();
-    expect(
-      within(
-        screen.getByTestId("source").childNodes[9] as HTMLElement
-      ).getByText("Movie 4 - PLEX")
-    ).toBeInTheDocument();
-
-    expect(
-      within(
-        screen.getByTestId("source").childNodes[8] as HTMLElement
       ).getByAltText("Netflix")
     ).toBeInTheDocument();
     expect(
       within(
-        screen.getByTestId("source").childNodes[8] as HTMLElement
+        screen.getByTestId("source").childNodes[9] as HTMLElement
       ).getByText("Movie 1 - NETFLIX")
     ).toBeInTheDocument();
 
     expect(
       within(
-        screen.getByTestId("source").childNodes[7] as HTMLElement
+        screen.getByTestId("source").childNodes[8] as HTMLElement
       ).getByAltText("Prime Video")
     ).toBeInTheDocument();
     expect(
       within(
-        screen.getByTestId("source").childNodes[7] as HTMLElement
+        screen.getByTestId("source").childNodes[8] as HTMLElement
       ).getByText("Movie 2 - PRIME VIDEO")
     ).toBeInTheDocument();
 
     expect(
       within(
-        screen.getByTestId("source").childNodes[6] as HTMLElement
+        screen.getByTestId("source").childNodes[7] as HTMLElement
       ).getByAltText("Disney+")
     ).toBeInTheDocument();
     expect(
       within(
-        screen.getByTestId("source").childNodes[6] as HTMLElement
+        screen.getByTestId("source").childNodes[7] as HTMLElement
       ).getByText("Movie 6 - DISNEY PLUS")
+    ).toBeInTheDocument();
+
+    expect(
+      within(
+        screen.getByTestId("source").childNodes[6] as HTMLElement
+      ).getByAltText("AppleTV+")
+    ).toBeInTheDocument();
+    expect(
+      within(
+        screen.getByTestId("source").childNodes[6] as HTMLElement
+      ).getByText("Movie 3 - APPLE TV")
     ).toBeInTheDocument();
 
     expect(
@@ -285,12 +285,12 @@ describe("sorted-source", () => {
     expect(
       within(
         screen.getByTestId("source").childNodes[4] as HTMLElement
-      ).getByAltText("AppleTV+")
+      ).getByAltText("Plex")
     ).toBeInTheDocument();
     expect(
       within(
         screen.getByTestId("source").childNodes[4] as HTMLElement
-      ).getByText("Movie 3 - APPLE TV")
+      ).getByText("Movie 4 - PLEX")
     ).toBeInTheDocument();
 
     expect(
@@ -307,23 +307,23 @@ describe("sorted-source", () => {
     expect(
       within(
         screen.getByTestId("source").childNodes[2] as HTMLElement
-      ).getByAltText("Tubi")
+      ).getByAltText("DVD")
     ).toBeInTheDocument();
     expect(
       within(
         screen.getByTestId("source").childNodes[2] as HTMLElement
-      ).getByText("Movie 7 - TUBI")
+      ).getByText("Movie 5 - DVD")
     ).toBeInTheDocument();
 
     expect(
       within(
         screen.getByTestId("source").childNodes[1] as HTMLElement
-      ).getByAltText("DVD")
+      ).getByAltText("Tubi")
     ).toBeInTheDocument();
     expect(
       within(
         screen.getByTestId("source").childNodes[1] as HTMLElement
-      ).getByText("Movie 5 - DVD")
+      ).getByText("Movie 7 - TUBI")
     ).toBeInTheDocument();
 
     expect(

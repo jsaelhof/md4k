@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { Source as SourceConstants } from "md4k-constants";
-import { sourceLogos } from "../../../../../../../../../../constants/sources";
+import { PROVIDERS, ProviderId as SourceConstants } from "md4k-constants";
 import Source from "./source";
 
 describe("empty-list", () => {
@@ -8,7 +7,7 @@ describe("empty-list", () => {
     render(<Source source={SourceConstants.NETFLIX} />);
     expect(screen.getByLabelText("Netflix")).toBeInTheDocument();
     expect(screen.getByLabelText("Netflix")).toHaveStyle(
-      `background-image: url(${sourceLogos[SourceConstants.NETFLIX]})`
+      `background-image: url(${PROVIDERS[SourceConstants.NETFLIX].logo.small})`
     );
   });
 });

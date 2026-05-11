@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import ListSelectItem, { type ListSelectItemProps } from "./list-select-item";
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 import { it, expect, beforeEach } from "vitest";
 
 interface LocalTestContext {
@@ -12,7 +12,7 @@ describe("list-select-item", () => {
     context.props = {
       label: "testLabel",
       imageUrl: "https://www.test.com/logo.png",
-      value: Source.NETFLIX,
+      value: ProviderId.NETFLIX,
       hideLabelForSelection: false,
     };
   });

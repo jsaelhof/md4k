@@ -1,6 +1,6 @@
 import FullDetail, { type FullDetailProps } from "./full-detail";
 import { waitFor, screen } from "@testing-library/react";
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 import { vi, beforeEach } from "vitest";
 import { renderWithProviders } from "../../../../test-utils/render-with-providers";
 import { createMatchMedia } from "../../../../test-utils/create-match-media";
@@ -344,7 +344,10 @@ describe("full-detail", () => {
     t,
   }) => {
     renderWithProviders(
-      <FullDetail {...props} movie={{ ...props.movie, source: Source.DVD }} />,
+      <FullDetail
+        {...props}
+        movie={{ ...props.movie, source: ProviderId.DVD }}
+      />,
       { mocks: [GET_THIRD_PARTY_MOVIE_FULL_DETAILS_MOCK] }
     );
 
@@ -361,7 +364,10 @@ describe("full-detail", () => {
     t,
   }) => {
     renderWithProviders(
-      <FullDetail {...props} movie={{ ...props.movie, source: Source.NONE }} />,
+      <FullDetail
+        {...props}
+        movie={{ ...props.movie, source: ProviderId.NONE }}
+      />,
       { mocks: [GET_THIRD_PARTY_MOVIE_FULL_DETAILS_MOCK] }
     );
 
@@ -396,7 +402,10 @@ describe("full-detail", () => {
     props,
   }) => {
     renderWithProviders(
-      <FullDetail {...props} movie={{ ...props.movie, source: Source.DVD }} />,
+      <FullDetail
+        {...props}
+        movie={{ ...props.movie, source: ProviderId.DVD }}
+      />,
       { mocks: [GET_THIRD_PARTY_MOVIE_FULL_DETAILS_MOCK] }
     );
 
@@ -414,7 +423,10 @@ describe("full-detail", () => {
     window.open = vi.fn();
 
     renderWithProviders(
-      <FullDetail {...props} movie={{ ...props.movie, source: Source.NONE }} />,
+      <FullDetail
+        {...props}
+        movie={{ ...props.movie, source: ProviderId.NONE }}
+      />,
       { mocks: [GET_THIRD_PARTY_MOVIE_FULL_DETAILS_MOCK] }
     );
 

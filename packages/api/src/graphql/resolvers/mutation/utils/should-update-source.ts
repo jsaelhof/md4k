@@ -1,77 +1,36 @@
-import { Source } from "md4k-constants";
-
-const nonStreamingSources: Source[] = [
-  Source.PLEX,
-  Source.YOU_TUBE,
-  Source.DVD,
-];
-
-const flatRateSources: Source[] = [
-  Source.NETFLIX,
-  Source.DISNEY_PLUS,
-  Source.PRIME_VIDEO,
-  Source.PARAMOUNT_PLUS,
-  Source.APPLE_TV,
-];
-
-const adSupportedSources: Source[] = [Source.TUBI_TV];
+import { PROVIDERS, RankedProviders, ProviderId } from "md4k-constants";
 
 export const shouldUpdateSource = (
-  currentSource: Source,
-  availableSources: Source[]
+  currentSource: ProviderId,
+  availableStreamingSources: ProviderId[]
 ) => {
-  const hasAvailableFlatRateSource =
-    availableSources.length > 0 &&
-    flatRateSources.includes(availableSources[0]);
+  const allAvailableSources = [
+    // Add all sources found from the API.
+    ...availableStreamingSources,
+    // And, add the current source if it is NOT a source that is serviced through the TMDB API.
+    // Things like Plex, DVD etc are still valid sources but will never be found by the API.
+    // The current source may be better or worse so it is included in the available list.
+    ...(!PROVIDERS[currentSource].api ? [currentSource] : []),
+  ];
 
-  const hasAvailableAdSupportedSource =
-    availableSources.length > 0 &&
-    adSupportedSources.includes(availableSources[0]);
+  const noAvailableSources = allAvailableSources.length === 0;
 
-  const hasAnyAvailableSource =
-    hasAvailableFlatRateSource || hasAvailableAdSupportedSource;
+  const bestSource =
+    RankedProviders
+      // Filter down the ranked sources to only be the ones that are in the available sources
+      .filter(
+        (rankedSource) => allAvailableSources.includes(rankedSource)
+        // Go through the ranked sources and find the first match... either the current source (no change required) or a better source. Fallback to NONE.
+      )
+      .find(
+        (rankedSource) =>
+          rankedSource === currentSource ||
+          allAvailableSources.includes(rankedSource)
+      ) ?? ProviderId.NONE;
 
-  const noAvailableSources = availableSources.length === 0;
-
-  const noCurrentSource = currentSource === Source.NONE;
-
-  const currentSourceIsNonStreaming =
-    nonStreamingSources.includes(currentSource);
-
-  const currentSourceIsFlatRate = flatRateSources.includes(currentSource);
-
-  const currentSourceIsAdSupported = adSupportedSources.includes(currentSource);
-
-  const currentSourceIsDead =
-    (currentSourceIsFlatRate || currentSourceIsAdSupported) &&
-    !availableSources.includes(currentSource);
-
-  // Only update the source if:
-  //
-  // 1. The current source is a streaming source but no streaming sources are found.
-  // The source shouldn't change to None if it's a non-streaming source like DVD or PLEX
-  // ...those will never be found through the API and we don't want to change that source to None.
-  if (currentSourceIsDead && noAvailableSources) return Source.NONE;
-
-  // 2. Available sources exist that are better than the current source:
-  // - The current source is none but there is an available source
-  // - The current source is a non-streaming source like DVD or PLEX but there is an available (but not ad supported) streaming source
-  // - The source is ad-supported and a flatrate source is available FIXME...does this work???
-  // - The current source is dead and a streaming service exists
-  if (
-    [
-      noCurrentSource && hasAnyAvailableSource,
-      currentSourceIsNonStreaming && hasAvailableFlatRateSource,
-      currentSourceIsAdSupported && hasAvailableFlatRateSource,
-      currentSourceIsDead && hasAnyAvailableSource,
-    ].some((val) => val === true)
-  )
-    return availableSources[0];
-
-  // If it gets here, then there is no reason to update the source.
-  // It should NOT update the source when:
-  // - There's no streaming sources and the source is already NONE
-  // - There's already a streaming source like Netflix, but there are multiple available sources of which Netflix is one.
-
-  return null;
+  return noAvailableSources
+    ? ProviderId.NONE
+    : bestSource !== currentSource
+      ? bestSource
+      : null;
 };

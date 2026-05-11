@@ -9,7 +9,7 @@ import isNil from "lodash/isNil";
 
 import { formatRuntime } from "../../../../utils/format-runtime";
 import { searchStreaming, searchTMDB } from "../../../../utils/search";
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 import { useGetThirdPartyFullDetails } from "../../../../graphql/queries";
 import {
   Backdrop,
@@ -35,7 +35,6 @@ import Trailer from "./components/trailer/trailer";
 import ScrollArea from "./components/scroll-area/scroll-area";
 import Footer from "./components/footer/footer";
 import { StarRatingLayout } from "./components/star-rating-layout/star-rating-layout";
-import { sourceLogosLarge } from "../../../../constants/sources";
 import pick from "lodash/pick";
 import { ActionsAdd } from "./components/actions-add/actions-add";
 import { ActionsView } from "./components/actions-view/actions-view";
@@ -46,6 +45,8 @@ import { notEmpty } from "../../../../utils/not-empty";
 import { useTranslation } from "react-i18next";
 import type resources from "../../../../__generated__/resources";
 import { type NewMovie } from "../../../../graphql/types";
+import { useAppContext } from "../../../../context/app-context";
+import { getLogoPath } from "../../../../utils/get-logo-path";
 
 export type FullDetailProps = {
   movie: Omit<Movie, "id" | "list">; // This needs to omit id and list because it could be a SearchResult which creates additional type issues. This makes Movie basically an interface/Partial but with a required title.
@@ -65,6 +66,7 @@ const FullDetail = ({
   onChangeBackdrop,
 }: FullDetailProps): ReactElement => {
   const { t } = useTranslation(["full_detail", "common"]);
+  const { providersById } = useAppContext();
   const small = useMediaQuery("(max-width: 750px)");
   const noPlotScroll = useMediaQuery("(max-width: 660px), (max-height: 414px)");
   const trailerOverlay = useMediaQuery(
@@ -95,11 +97,11 @@ const FullDetail = ({
     !isNil(movie.source)
       ? movie.source
       : !isNil(data.source)
-      ? data.source
-      : Source.NONE
-  ) as Source;
+        ? data.source
+        : ProviderId.NONE
+  ) as ProviderId;
 
-  const canStream = ![Source.DVD, Source.NONE].includes(source);
+  const canSearchExternalApp = !!providersById[source].searchUrl;
 
   const backdrop = useMemo(
     () => movie.background || data.backdrops?.[0],
@@ -216,12 +218,15 @@ const FullDetail = ({
         </MovieData>
 
         <SourceLogo
-          $streamable={canStream}
-          src={sourceLogosLarge[source]}
+          $streamable={canSearchExternalApp}
+          src={getLogoPath(providersById[source].imageId, "large")}
           alt={t(`common:sources.${source}`)}
           onClick={(): void => {
-            canStream &&
-              window.open(searchStreaming(movie.title, source), "movieView");
+            if (canSearchExternalApp)
+              window.open(
+                searchStreaming(movie.title, providersById[source].searchUrl),
+                "movieView"
+              );
           }}
         />
 
@@ -232,7 +237,7 @@ const FullDetail = ({
         <Actions
           hasTrailer={data.trailer?.site === "YouTube"}
           onPlayTrailer={(): void => {
-            data.trailer?.key && setTrailer(data.trailer.key);
+            if (data.trailer?.key) setTrailer(data.trailer.key);
           }}
         >
           {actionSet === "addMovie" && onAddMovie && (

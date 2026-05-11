@@ -9,7 +9,10 @@ export const AppLayout = styled("div")(({ theme: { palette } }) => ({
   backgroundColor: palette.grey[100],
 }));
 
-export const OutletLayout = styled("div")`
-  margin-top: ${app.TITLE_BAR_HEIGHT}px;
-  min-height: calc(100vh - ${app.TITLE_BAR_HEIGHT + app.FOOTER_HEIGHT}px);
-`;
+export const OutletLayout = styled("div")({
+  minHeight: `calc(100vh - ${app.TITLE_BAR_HEIGHT + app.FOOTER_HEIGHT}px)`,
+});
+
+export const TitleBarSpacer = styled("div")({
+  height: app.TITLE_BAR_HEIGHT,
+});

@@ -30,3 +30,16 @@ export type Movie = {
   background?: string | null;
   watchedOn?: string | null;
 };
+
+export type Provider = {
+  _id: ObjectId;
+  id: number;
+  name: string;
+  imageId: string;
+  subscribed: boolean;
+  api: boolean;
+  searchUrl?: string;
+  priority: number;
+  tmdbProviderName?: string;
+  permanent: boolean;
+};

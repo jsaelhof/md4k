@@ -1,0 +1,65 @@
+{
+  "cookies": [
+    {
+      "name": "did",
+      "value": "s%3Av0%3A04ed6270-9227-11ee-86e4-6b31243d5cee%3A35490c9d9d9f9956a5d3787e40c0c75b6eda0cee2f141b6b36c3ccc02b463507.WHanVdwFvyPjubdkuaTwwK7PQIlh%2BA1euM32ab%2B%2FWQ0",
+      "domain": "md4k-dev.us.auth0.com",
+      "path": "/",
+      "expires": 1733198278.922994,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "did_compat",
+      "value": "s%3Av0%3A04ed6270-9227-11ee-86e4-6b31243d5cee%3A35490c9d9d9f9956a5d3787e40c0c75b6eda0cee2f141b6b36c3ccc02b463507.WHanVdwFvyPjubdkuaTwwK7PQIlh%2BA1euM32ab%2B%2FWQ0",
+      "domain": "md4k-dev.us.auth0.com",
+      "path": "/",
+      "expires": 1733198278.923058,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "auth0",
+      "value": "s%3Aww-kTExTMzcVmO3Z00MYV8BvPsCq38tj.AN%2Bi3LaQ3NPAvWwFjffPx0HtJu%2FKEvNgFJ88l6lKZRQ",
+      "domain": "md4k-dev.us.auth0.com",
+      "path": "/",
+      "expires": 1701899879.129451,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "auth0_compat",
+      "value": "s%3Aww-kTExTMzcVmO3Z00MYV8BvPsCq38tj.AN%2Bi3LaQ3NPAvWwFjffPx0HtJu%2FKEvNgFJ88l6lKZRQ",
+      "domain": "md4k-dev.us.auth0.com",
+      "path": "/",
+      "expires": 1701899879.129529,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_legacy_auth0.c4sAZ1aXCWntx1JInqAWZyZ6D4Id18Ax.is.authenticated",
+      "value": "true",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1701727079,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "auth0.c4sAZ1aXCWntx1JInqAWZyZ6D4Id18Ax.is.authenticated",
+      "value": "true",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1701727079,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}

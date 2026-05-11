@@ -5,7 +5,7 @@ import { theme } from "../../theme/theme";
 import { AppProvider } from "../../context/app-context";
 import { AuthenticatedApolloProvider } from "../authenticated-apollo-provider/authenticated-apollo-provider";
 import { Outlet } from "react-router-dom";
-import { AppLayout, OutletLayout } from "./app.styles";
+import { AppLayout, OutletLayout, TitleBarSpacer } from "./app.styles";
 import TitleBar from "./components/titlebar/titlebar";
 import Footer from "./components/footer/footer";
 import Toast from "./components/toast/toast";
@@ -27,6 +27,7 @@ export const App = (): ReactElement | null => {
             <AppLayout>
               <TitleBar />
               <OutletLayout>
+                <TitleBarSpacer />
                 <Outlet />
               </OutletLayout>
               <Footer />

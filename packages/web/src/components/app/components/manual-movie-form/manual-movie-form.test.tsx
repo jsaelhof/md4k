@@ -1,8 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 import { Genre } from "md4k-constants";
-import { ManualMovieForm, type ManualMovieFormProps } from "./manual-movie-form";
+import {
+  ManualMovieForm,
+  type ManualMovieFormProps,
+} from "./manual-movie-form";
 import Clear from "@mui/icons-material/Clear";
 
 interface LocalTestContext {
@@ -101,7 +104,7 @@ describe("manual-movie-form", () => {
       imdbID: "tt1234567",
       poster: "https://www.test.com/poster.jpg",
       runtime: 7200,
-      source: Source.NETFLIX,
+      source: ProviderId.NETFLIX,
       title: "Batman",
       year: "2005",
     });

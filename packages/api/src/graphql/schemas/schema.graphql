@@ -113,12 +113,37 @@ type ThirdPartyDirector {
   image: String
 }
 
+type Provider {
+  id: Int!
+  name: String!
+  imageId: String!
+  subscribed: Boolean!
+  api: Boolean!
+  searchUrl: String
+  priority: Int!
+  tmdbProviderName: String
+  permanent: Boolean!
+}
+
+input ProviderInput {
+  id: Int!
+  name: String
+  imageId: String
+  subscribed: Boolean
+  api: Boolean
+  searchUrl: String
+  priority: Int
+  tmdbProviderName: String
+  permanent: Boolean
+}
+
 type Query {
   lists: [List]
   movies(list: String!): [Movie]
   watchedMovies(list: String!): [Movie]
   searchByTitle(title: String!, year: String, page: Int): SearchResults
   thirdPartyMovie(imdbID: ID!): ThirdPartyMovie
+  providers: [Provider!]!
 }
 
 type Mutation {
@@ -127,4 +152,5 @@ type Mutation {
   editMovie(movie: MovieInput!, list: String!, removeKeys: [String]): Movie
   removeMovie(movieId: ID!, list: String!): DeletedMovie
   updateMovie(movieId: ID!, list: String!): Movie
+  updateProvider(provider: ProviderInput!): Provider
 }

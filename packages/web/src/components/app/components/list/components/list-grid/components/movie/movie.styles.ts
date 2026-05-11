@@ -1,14 +1,14 @@
 import { styled } from "@mui/material";
 import { animated } from "react-spring";
 
-export const MovieContainer = styled(animated.div)<{ $focused: boolean }>(
-  ({ $focused, theme: { zIndex } }) => ({
-    position: "relative",
-    borderRadius: 4,
+export const MovieContainer = styled(animated.div, {
+  shouldForwardProp: (prop: string) => !prop.startsWith("$"),
+})<{ $focused: boolean }>(({ $focused, theme: { zIndex } }) => ({
+  position: "relative",
+  borderRadius: 4,
 
-    ...($focused && { zIndex: zIndex.movieHover }),
-  })
-);
+  ...($focused && { zIndex: zIndex.movieHover }),
+}));
 
 export const MoviePosterContainer = styled("div")`
   border-radius: 4px;
@@ -38,8 +38,10 @@ export const MovieDetailPositioner = styled("div")<{ $focused: boolean }>(
 
 export const MovieDetail = styled(animated.div)`
   border-radius: 4px;
-  box-shadow: 3px 10px 10px rgba(0, 0, 0, 0.1),
-    0px 5px 15px 0px rgba(0, 0, 0, 0.1), 0px 1px 20px 0px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    3px 10px 10px rgba(0, 0, 0, 0.1),
+    0px 5px 15px 0px rgba(0, 0, 0, 0.1),
+    0px 1px 20px 0px rgba(0, 0, 0, 0.12);
   transform: scale3d(0.67, 0.67, 1);
 `;
 

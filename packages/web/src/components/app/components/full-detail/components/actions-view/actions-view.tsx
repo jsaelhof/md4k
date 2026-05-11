@@ -1,14 +1,15 @@
 import { DetailButton } from "../actions/actions.styles";
 import PlayArrow from "@mui/icons-material/PlayArrow";
 import Search from "@mui/icons-material/Search";
-import { Source } from "md4k-constants";
+import { ProviderId } from "md4k-constants";
 import { searchStreaming, searchTorrent } from "../../../../../../utils/search";
 import { type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
+import { useAppContext } from "../../../../../../context/app-context";
 
 export type ActionsViewProps = {
   title: string;
-  source: Source;
+  source: ProviderId;
 };
 
 export const ActionsView = ({
@@ -16,23 +17,27 @@ export const ActionsView = ({
   source,
 }: ActionsViewProps): ReactElement => {
   const { t } = useTranslation(["full_detail"]);
-  const canStream = ![Source.DVD, Source.NONE].includes(source);
+  const { providersById } = useAppContext();
+  const canSearchExternalApp = !!providersById[source].searchUrl;
 
   return (
     <>
-      {canStream && (
+      {canSearchExternalApp && (
         <DetailButton
           color="primary"
           startIcon={<PlayArrow />}
           onClick={(): void => {
-            window.open(searchStreaming(title, source), "movieView");
+            window.open(
+              searchStreaming(title, providersById[source].searchUrl),
+              "movieView"
+            );
           }}
         >
           {t("full_detail:actions.stream_movie")}
         </DetailButton>
       )}
 
-      {source === Source.NONE && (
+      {source === ProviderId.NONE && (
         <DetailButton
           color="primary"
           startIcon={<Search />}
