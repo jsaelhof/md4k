@@ -37,6 +37,7 @@ const UPDATE_MOVIE_MOCK = {
     data: {
       updateMovie: {
         id: "8502fd8b-165e-4239-965f-b46f8d523829",
+        poster: "https://m.media-amazon.com/images/M/SX300.jpg",
         source: 1,
         ratings: {
           id: "8502fd8b-165e-4239-965f-b46f8d523829",
@@ -100,7 +101,7 @@ describe("movie", () => {
     props,
     user,
   }) => {
-    renderWithProviders(<Movie {...props} />);
+    renderWithProviders(<Movie {...props} />, { mocks: [UPDATE_MOVIE_MOCK] });
 
     await user.hover(screen.getByTestId("listItem"));
 

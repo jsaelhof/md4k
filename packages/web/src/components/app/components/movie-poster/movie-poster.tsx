@@ -1,5 +1,5 @@
 import { Lock, NoPoster, Poster, PosterLayout } from "./movie-poster.styles";
-import { useState, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { type Maybe } from "../../../../__generated__/graphql";
 import { useTranslation } from "react-i18next";
 
@@ -16,6 +16,7 @@ export type MoviePosterProps = {
   noRel?: boolean;
   variant?: "default" | "zoom";
   shadow?: boolean;
+  onUpdateRequested?: () => void;
 };
 
 const MoviePoster = ({
@@ -25,12 +26,19 @@ const MoviePoster = ({
   noLock = false,
   noRel = false,
   shadow = false,
+  onUpdateRequested,
 }: MoviePosterProps): ReactElement => {
   const { t } = useTranslation(["movie_poster"]);
 
   const isLocked = movie.locked ?? false;
 
   const [brokenPoster, setBrokenPoster] = useState(false);
+
+  useEffect(() => {
+    // When the movie poster value changes, reset the broken poster state so that the poster will try to render again.
+    // If the updateMovie mutation was successful, the poster will no longer be broken but brokenPoster=true would prevent it from displaying the updated URL.
+    setBrokenPoster(false);
+  }, [movie.poster]);
 
   return (
     <PosterLayout
@@ -59,7 +67,10 @@ const MoviePoster = ({
           loading="lazy"
           $active={!!onClick}
           alt={`Poster for ${movie.title ?? "unknown movie"}`}
-          onError={() => setBrokenPoster(true)}
+          onError={() => {
+            setBrokenPoster(true);
+            if (onUpdateRequested) onUpdateRequested(); // Ask the parent to trigger an update to see if a poster can be found.
+          }}
         />
       )}
 
