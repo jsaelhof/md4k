@@ -18,7 +18,7 @@ export const Star = styled("div")<StarProps>(({ $height, $marginBottom }) => ({
   marginBottom: $marginBottom,
 
   "> img": {
-    width: "100%",
+    width: "auto",
     height: "100%",
   },
 }));
