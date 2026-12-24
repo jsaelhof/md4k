@@ -1,4 +1,4 @@
-import React, { type ReactElement, useRef, useState } from "react";
+import React, { type ReactElement, useCallback, useRef, useState } from "react";
 import { useSpring } from "react-spring";
 import debounce from "lodash/debounce";
 
@@ -95,7 +95,14 @@ const Movie = ({
   const onCloseExpanded = (): void => setExpanded(false);
   const onChangeBackdrop = useChangeBackdrop(movie);
 
-  useUpdateMovie(movie, focused);
+  // If anything during initial load detects that new data should be fetched (i.e. Poster fails to load, check for a new one),
+  // this state will trigger the useUpdateMovie hook to run without waiting for the user to focus it (which we do to avoid updating things that aren't displayed until focused like ratings/source).
+  const [updateRequested, setUpdateRequested] = useState(false);
+  const onUpdateRequested = useCallback(() => {
+    setUpdateRequested(true);
+  }, []);
+
+  useUpdateMovie(movie, focused || updateRequested);
 
   return (
     <>
@@ -109,7 +116,7 @@ const Movie = ({
         data-testid={"listItem"}
       >
         <MoviePosterContainer>
-          <MoviePoster movie={movie} />
+          <MoviePoster movie={movie} onUpdateRequested={onUpdateRequested} />
         </MoviePosterContainer>
 
         <MovieDetailPositioner

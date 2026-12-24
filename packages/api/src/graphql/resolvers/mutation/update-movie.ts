@@ -14,12 +14,15 @@ export const updateMovie: MutationResolvers["updateMovie"] = async (
 
   if (!movie) throw new Error(`Error updating movie: ${movieId}`);
 
-  let update: Pick<Movie, "ratings" | "source" | "editedOn"> | null = null;
+  let update: Pick<Movie, "ratings" | "source" | "poster" | "editedOn"> | null =
+    null;
 
   // If it has an imdbID, update it. If not, just pass back the input movie data
   if (movie.imdbID) {
     // fetch the latest ratings
-    const { Response, Ratings } = await dataSources.OMDB.getMovie(movie.imdbID);
+    const { Response, Ratings, Poster } = await dataSources.OMDB.getMovie(
+      movie.imdbID
+    );
     const shouldUpdateRatings = Response === "True";
 
     // fetch the latest provider info
@@ -30,15 +33,24 @@ export const updateMovie: MutationResolvers["updateMovie"] = async (
       toSubscribedSources(providerData)
     );
 
-    // If either should update, build an update object
-    if (shouldUpdateRatings || updatedSource) {
-      // Build an update for my DB with the latest ratings and an updated editedOn value
+    // Update the poster if this movie doesn't have one set or the URL has been updated.
+    //
+    // NOTE: This is intended to solve the issue of movie poster URLs becoming 404 some time after the movie is added.
+    // This solution may end up refreshing posters more often than I'd like but the only other option is for the
+    // server to actually try fetching the poster and testing if it's 404. This is a lot simpler.
+    const updatePoster =
+      Poster && Poster !== "N/A" && movie.poster !== Poster ? Poster : null;
+
+    if (shouldUpdateRatings || updatedSource || updatePoster) {
+      // If anything should update, build an update object
+      // Build an update for my DB with the latest data and an updated editedOn value
       update = {
         ratings: {
           ...movie.ratings,
           ...(shouldUpdateRatings && Ratings && convertOmdbRatings(Ratings)),
         },
         ...(updatedSource && { source: updatedSource }),
+        ...(updatePoster && { poster: updatePoster }),
         editedOn: new Date().toISOString(),
       };
     }

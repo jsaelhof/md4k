@@ -12,6 +12,7 @@ export const UPDATE_MOVIE = gql`
     updateMovie(movieId: $movieId, list: $list) {
       id
       source
+      poster
       ratings {
         id
         IMDB
@@ -23,7 +24,7 @@ export const UPDATE_MOVIE = gql`
   }
 `;
 
-export const useUpdateMovie = (movie: Movie, focused: boolean) => {
+export const useUpdateMovie = (movie: Movie, shouldUpdate: boolean) => {
   const [updateMovie, status] = useMutation<
     UpdateMovieMutation,
     UpdateMovieMutationVariables
@@ -34,16 +35,13 @@ export const useUpdateMovie = (movie: Movie, focused: boolean) => {
 
   useEffect(() => {
     // A movie must have an imdbID to pull ratings.
-    // I only want to update each movie once a day to keep from spamming the 3rd party API's.
-    // If a movie has no local storage item (new, cleared storage), then the date is invalid.
-    // If it's an invalid date, let it go through.
-    if (
-      movie.imdbID &&
-      movie.list &&
-      lastUpdated &&
-      (!isToday(lastUpdated) || !isValid(lastUpdated)) &&
-      focused
-    ) {
+    // Update at most once per calendar day per movie (localStorage) to avoid spamming third-party APIs.
+    // Run when there is no stored date yet, the stored value is not a valid date, or it is not from today.
+
+    const allowUpdate =
+      !lastUpdated || !isValid(lastUpdated) || !isToday(lastUpdated);
+
+    if (movie.imdbID && movie.list && shouldUpdate && allowUpdate) {
       updateMovie({
         variables: {
           movieId: movie.id,
@@ -62,7 +60,7 @@ export const useUpdateMovie = (movie: Movie, focused: boolean) => {
       // because the result is not going to change.
       localStorage.setItem(`lastUpdated_${movie.id}`, new Date().toISOString());
     }
-  }, [focused, lastUpdated, movie, updateMovie]);
+  }, [shouldUpdate, lastUpdated, movie, updateMovie]);
 
   return status;
 };

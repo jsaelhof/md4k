@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import MoviePoster, { type MoviePosterProps } from "./movie-poster";
 import { vi } from "vitest";
 
@@ -15,6 +15,7 @@ describe("movie-poster", () => {
         locked: false,
       },
       onClick: vi.fn(),
+      onUpdateRequested: vi.fn(),
     };
   });
 
@@ -124,5 +125,18 @@ describe("movie-poster", () => {
     expect(screen.getByLabelText(/Bourne.*Poster/)).not.toHaveStyle({
       position: "relative",
     });
+  });
+
+  it<LocalTestContext>("should call onUpdateRequested when the image URL returns 404", ({
+    props,
+  }) => {
+    render(<MoviePoster {...props} />);
+
+    const img = screen.getByAltText("Poster for The Bourne Identity");
+
+    // Force the error event that would happen on a 404
+    fireEvent.error(img);
+
+    expect(props.onUpdateRequested).toHaveBeenCalledOnce();
   });
 });
