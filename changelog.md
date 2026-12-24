@@ -1,3 +1,15 @@
+### PR #316 - 315: Fix flex layout for iOS/Mac Safari 27
+##### 2026-12-24
+
+- Add fixed width and height dimensions to SVG's for stars
+- Change width 100% to auto
+
+These fixes are related to how Safari calculates the grid column widths when max-content is used.
+
+![](public/images/link.png) [Pull Request](https://github.com/jsaelhof/md4k/pull/316)
+
+----
+
 ### PR #314 - 313: Fix failing update guard and add additional updating for poster
 ##### 2026-12-24
 
