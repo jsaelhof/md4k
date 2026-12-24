@@ -1,3 +1,12 @@
+### PR #314 - 313: Fix failing update guard and add additional updating for poster
+##### 2026-12-24
+
+Fix incorrect guard logic that prevented all update mutations. Also added updating of the poster to fix posters who's urls have become 404 over time. The update should trigger for all movies that have broken poster links immediately on load, otherwise they update once a day on rollover only.
+
+![](public/images/link.png) [Pull Request](https://github.com/jsaelhof/md4k/pull/314)
+
+----
+
 ### PR #312 - Update to node 22.x
 ##### 2024-12-06
 
